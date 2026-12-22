@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>KJ IMAGE DESIGN PAYMENTS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:22px 14px 40px;background:linear-gradient(160deg,#101827,#080d16);color:#f8fafc;font:16px/1.5 system-ui, sans-serif}main{max-width:540px;margin:auto}.brand{text-align:center;padding:8px 4px 20px}.mark{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(135deg,#f4c45e,#d88d26);display:grid;place-items:center;color:#172033;font-size:28px;font-weight:900}h1{font-size:25px;line-height:1.15;margin:0 0 8px}.sub,.muted,.note{color:#aab7ca}.price{color:#f4c45e;font-size:32px;font-weight:800;margin:10px 0 0}.card{background:#121d30;border:1px solid #29384f;border-radius:20px;padding:22px;box-shadow:0 16px 40px #0005}h2{font-size:17px;margin:0 0 12px}.payment{background:#0b1424;border:1px solid #394963;border-radius:14px;padding:15px}.code{font-size:27px;font-weight:800;letter-spacing:2px;color:#f4c45e}.steps{padding-left:20px;margin:8px 0 0}.steps li{margin:7px 0}.section{margin-top:18px;padding-top:18px;border-top:1px solid #29384f}label{display:block;font-weight:650;margin:13px 0 6px}input{width:100%;padding:13px 12px;border:1px solid #40516c;border-radius:10px;background:#0a1322;color:#fff;font:inherit}.total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:13px;background:#0a1322;border-radius:12px}.total strong{color:#f4c45e;font-size:22px}button{width:100%;border:0;border-radius:12px;padding:14px 16px;margin-top:16px;background:#f4c45e;color:#172033;font-size:16px;font-weight:800}footer{text-align:center;color:#aab7ca;font-size:12px;padding:18px 4px 0}
+</style>
+</head>
+<body><main>
+<div class="brand"><div class="mark">KJ</div><h1>KJ IMAGE DESIGN PAYMENTS</h1><div class="sub">A service by JULIUS KJ ROYAL EMPIRE</div><div class="price">UGX 2,000 <span style="font-size:14px;font-weight:500;color:#aab7ca">per image</span></div></div>
+<section class="card">
+<h2>1. Make your Airtel Money payment</h2>
+<div class="payment"><div class="muted">Airtel Money merchant code</div><div class="code">7358098</div><div class="muted">Merchant name: JULIUS KJ ROYAL EMPIRE</div>
+<ol class="steps"><li>Open Airtel Money on your phone.</li><li>Choose the merchant / pay option and enter code <b>7358098</b>.</li><li>Enter the total amount shown below.</li><li>Check the merchant name and amount before confirming with your PIN.</li><li>Keep the payment SMS and transaction reference.</li></ol></div>
+<div class="section"><h2>2. Submit your order details</h2>
+<label for="customer">Your name</label><input id="customer" placeholder="Enter your full name" required>
+<label for="phone">Your WhatsApp number</label><input id="phone" type="tel" placeholder="e.g. 2567XXXXXXXX" required>
+<label for="count">Number of images</label><input id="count" type="number" min="1" step="1" value="1" required>
+<div class="total"><span>Total to pay</span><strong id="total">UGX 2,000</strong></div>
+<label for="reference">Airtel payment transaction ID</label><input id="reference" placeholder="Enter the transaction ID from your SMS" required>
+<button type="button" id="send">Send order on WhatsApp</button>
+<p class="note">Your order is sent to WhatsApp for manual payment checking. Your design will be delivered after we confirm the money has arrived. Never share your Mobile Money PIN or password.</p>
+</div></section>
+<footer>WhatsApp support: +256 790 474 343<br>Thank you for choosing KJ IMAGE DESIGN PAYMENTS.</footer>
+</main>
+<script>
+const price=2000,count=document.getElementById('count'),total=document.getElementById('total');
+const fmt=n=>'UGX '+n.toLocaleString('en-UG');
+function update(){let n=Math.max(1,Math.floor(Number(count.value)||1));count.value=n;total.textContent=fmt(n*price)}
+count.addEventListener('input',()=>{let n=Math.max(1,Math.floor(Number(count.value)||1));total.textContent=fmt(n*price)});
+count.addEventListener('change',update);
+document.getElementById('send').addEventListener('click',()=>{
+ const name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),qty=Math.max(1,Math.floor(Number(count.value)||1)),ref=document.getElementById('reference').value.trim();
+ if(!name||!phone||!ref){alert('Please fill in your name, WhatsApp number, image quantity and transaction ID.');return}
+ const message=['KJ IMAGE DESIGN PAYMENT ORDER','Name: '+name,'Customer WhatsApp: '+phone,'Number of images: '+qty,'Price per image: UGX 2,000','Total (customer-entered): '+fmt(qty*price),'Airtel merchant code: 7358098','Transaction ID: '+ref,'','Please verify my payment and advise on image delivery.'].join('\n');
+ window.open('https://wa.me/256790474343?text='+encodeURIComponent(message),'_blank');
+});
+update();
+</script></body></html>
