@@ -1,1 +1,1 @@
-# kj-image-design-payments-
+# kj-image-design-payments
